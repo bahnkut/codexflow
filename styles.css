@@ -1,0 +1,294 @@
+/* ===== style.css ===== */
+/* The Codex of Flow - Premium Interactive Book Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f2efe9;
+    background-image: radial-gradient(circle at 10% 20%, rgba(235, 225, 215, 0.3) 0%, #f2efe9 90%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    padding: 2rem 1.5rem;
+    color: #1e1b1a;
+}
+
+/* MAIN BOOK SHELL — premium card */
+.codex-book {
+    max-width: 1300px;
+    width: 100%;
+    background: rgba(255, 251, 245, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 2.5rem;
+    box-shadow: 0 30px 60px -20px rgba(20, 15, 10, 0.4), 0 8px 24px rgba(0,0,0,0.04);
+    padding: 2.5rem 2.5rem 2.5rem 2.5rem;
+    border: 1px solid rgba(255, 245, 235, 0.5);
+    transition: all 0.2s ease;
+}
+
+/* header / dedication */
+.book-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(180, 160, 145, 0.2);
+    padding-bottom: 1rem;
+    margin-bottom: 1.8rem;
+}
+
+.title-group h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 2.4rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(145deg, #2a241f, #4d3e35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.15rem;
+}
+
+.title-group .sub {
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: #6b5d53;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-top: 0.1rem;
+}
+
+.dedication {
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.9rem;
+    color: #4f423b;
+    max-width: 400px;
+    text-align: right;
+    line-height: 1.4;
+    border-left: 2px solid #d6cbc0;
+    padding-left: 1.2rem;
+}
+
+/* INDEX / TOC */
+.index-toc {
+    background: rgba(235, 225, 215, 0.25);
+    border-radius: 1.8rem;
+    padding: 1.5rem 1.8rem;
+    margin-bottom: 2.2rem;
+    border: 1px solid rgba(200, 185, 172, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem 2rem;
+}
+
+.index-toc .toc-label {
+    font-size: 0.7rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #7b6b5f;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.toc-chapters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.2rem;
+}
+
+.toc-chapter {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #3a322c;
+    background: transparent;
+    border: none;
+    padding: 0.2rem 0.4rem;
+    cursor: pointer;
+    transition: 0.15s;
+    border-bottom: 1px solid transparent;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.3px;
+}
+
+.toc-chapter:hover {
+    border-bottom-color: #9f897a;
+    color: #1f1610;
+    transform: translateY(-1px);
+}
+
+.toc-chapter i {
+    margin-right: 6px;
+    font-size: 0.7rem;
+    opacity: 0.6;
+}
+
+/* MAIN CONTENT — page like */
+.page-container {
+    background: rgba(252, 248, 242, 0.5);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    border-radius: 2rem;
+    padding: 2.8rem 3rem;
+    border: 1px solid rgba(220, 208, 196, 0.25);
+    box-shadow: inset 0 2px 6px rgba(255, 245, 235, 0.6);
+    transition: background 0.3s, box-shadow 0.3s;
+    min-height: 480px;
+}
+
+#pageContent {
+    transition: opacity 0.2s ease;
+}
+
+.page-content-inner {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.chapter-head {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 2rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+    color: #2b221d;
+    border-left: 6px solid #c9b7a8;
+    padding-left: 1.2rem;
+}
+
+.core-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: #e3d7cd;
+    padding: 0.2rem 1rem;
+    border-radius: 40px;
+    color: #3f352e;
+    font-weight: 600;
+    margin: 0.4rem 0 1rem 0;
+}
+
+.teaching-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #2f2722;
+    margin: 1.5rem 0;
+    font-weight: 350;
+}
+
+.teaching-text strong {
+    color: #3f2e23;
+    font-weight: 500;
+}
+
+.commentary-box {
+    background: rgba(215, 200, 188, 0.15);
+    padding: 1.4rem 1.8rem;
+    border-radius: 1.5rem;
+    margin: 1.8rem 0;
+    border-left: 4px solid #b8a392;
+    font-style: italic;
+    color: #3a312b;
+    font-weight: 350;
+    backdrop-filter: blur(2px);
+}
+
+.commentary-box i {
+    color: #6b5a4d;
+    margin-right: 4px;
+}
+
+.practical-apply {
+    background: #f2ebe3;
+    padding: 1.2rem 1.8rem;
+    border-radius: 2rem;
+    margin-top: 1.6rem;
+    font-size: 0.9rem;
+    border: 1px solid #dad0c5;
+}
+
+.page-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.8rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(170, 155, 142, 0.2);
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid #cbbcb0;
+    padding: 0.5rem 1.4rem;
+    border-radius: 40px;
+    font-weight: 450;
+    font-size: 0.85rem;
+    color: #3a312b;
+    cursor: pointer;
+    transition: 0.15s;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 250, 245, 0.3);
+    backdrop-filter: blur(2px);
+}
+
+.nav-btn:hover {
+    background: #e5d9cf;
+    border-color: #ab9483;
+    box-shadow: 0 4px 10px rgba(100, 75, 60, 0.05);
+}
+
+.nav-btn:active {
+    transform: scale(0.97);
+}
+
+.chapter-indicator {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: #6a5b50;
+    background: rgba(200, 185, 172, 0.15);
+    padding: 0.2rem 1.2rem;
+    border-radius: 40px;
+}
+
+/* responsive */
+@media (max-width: 700px) {
+    .codex-book { padding: 1.5rem; }
+    .page-container { padding: 1.8rem; }
+    .title-group h1 { font-size: 1.8rem; }
+    .dedication { text-align: left; border-left: none; padding-left: 0; margin-top: 0.8rem; }
+    .book-header { flex-direction: column; align-items: flex-start; }
+}
+
+/* subtle animation */
+.fade-transition {
+    animation: fadePage 0.2s ease;
+}
+
+@keyframes fadePage {
+    0% { opacity: 0.5; transform: translateY(3px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.cross-ref {
+    font-size: 0.9rem;
+    background: #f0e8e0;
+    display: inline-block;
+    padding: 0.2rem 1rem;
+    border-radius: 50px;
+    margin-top: 0.6rem;
+}
