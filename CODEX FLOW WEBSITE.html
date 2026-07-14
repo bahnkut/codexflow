@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Codex of Flow · Interactive Book</title>
+    <!-- Font & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f2efe9;
+            background-image: radial-gradient(circle at 10% 20%, rgba(235, 225, 215, 0.3) 0%, #f2efe9 90%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1e1b1a;
+        }
+
+        /* MAIN BOOK SHELL — premium card */
+        .codex-book {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 251, 245, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 60px -20px rgba(20, 15, 10, 0.4), 0 8px 24px rgba(0,0,0,0.04);
+            padding: 2.5rem 2.5rem 2.5rem 2.5rem;
+            border: 1px solid rgba(255, 245, 235, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        /* header / dedication */
+        .book-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(180, 160, 145, 0.2);
+            padding-bottom: 1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .title-group h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            font-size: 2.4rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(145deg, #2a241f, #4d3e35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.15rem;
+        }
+
+        .title-group .sub {
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #6b5d53;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-top: 0.1rem;
+        }
+
+        .dedication {
+            font-style: italic;
+            font-weight: 300;
+            font-size: 0.9rem;
+            color: #4f423b;
+            max-width: 400px;
+            text-align: right;
+            line-height: 1.4;
+            border-left: 2px solid #d6cbc0;
+            padding-left: 1.2rem;
+        }
+
+        /* INDEX / TOC */
+        .index-toc {
+            background: rgba(235, 225, 215, 0.25);
+            border-radius: 1.8rem;
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 2.2rem;
+            border: 1px solid rgba(200, 185, 172, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.2rem 2rem;
+        }
+
+        .index-toc .toc-label {
+            font-size: 0.7rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #7b6b5f;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toc-chapters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+        }
+
+        .toc-chapter {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #3a322c;
+            background: transparent;
+            border: none;
+            padding: 0.2rem 0.4rem;
+            cursor: pointer;
+            transition: 0.15s;
+            border-bottom: 1px solid transparent;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.3px;
+        }
+
+        .toc-chapter:hover {
+            border-bottom-color: #9f897a;
+            color: #1f1610;
+            transform: translateY(-1px);
+        }
+
+        .toc-chapter i {
+            margin-right: 6px;
+            font-size: 0.7rem;
+            opacity: 0.6;
+        }
+
+        /* MAIN CONTENT — page like */
+        .page-container {
+            background: rgba(252, 248, 242, 0.5);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 2.8rem 3rem;
+            border: 1px solid rgba(220, 208, 196, 0.25);
+            box-shadow: inset 0 2px 6px rgba(255, 245, 235, 0.6);
+            transition: background 0.3s, box-shadow 0.3s;
+            min-height: 480px;
+        }
+
+        #pageContent {
+            transition: opacity 0.2s ease;
+        }
+
+        .page-content-inner {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .chapter-head {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            font-size: 2rem;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+            color: #2b221d;
+            border-left: 6px solid #c9b7a8;
+            padding-left: 1.2rem;
+        }
+
+        .core-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: #e3d7cd;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            color: #3f352e;
+            font-weight: 600;
+            margin: 0.4rem 0 1rem 0;
+        }
+
+        .teaching-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #2f2722;
+            margin: 1.5rem 0;
+            font-weight: 350;
+        }
+
+        .teaching-text strong {
+            color: #3f2e23;
+            font-weight: 500;
+        }
+
+        .commentary-box {
+            background: rgba(215, 200, 188, 0.15);
+            padding: 1.4rem 1.8rem;
+            border-radius: 1.5rem;
+            margin: 1.8rem 0;
+            border-left: 4px solid #b8a392;
+            font-style: italic;
+            color: #3a312b;
+            font-weight: 350;
+            backdrop-filter: blur(2px);
+        }
+
+        .commentary-box i {
+            color: #6b5a4d;
+            margin-right: 4px;
+        }
+
+        .practical-apply {
+            background: #f2ebe3;
+            padding: 1.2rem 1.8rem;
+            border-radius: 2rem;
+            margin-top: 1.6rem;
+            font-size: 0.9rem;
+            border: 1px solid #dad0c5;
+        }
+
+        .page-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2.8rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(170, 155, 142, 0.2);
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid #cbbcb0;
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 450;
+            font-size: 0.85rem;
+            color: #3a312b;
+            cursor: pointer;
+            transition: 0.15s;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 250, 245, 0.3);
+            backdrop-filter: blur(2px);
+        }
+
+        .nav-btn:hover {
+            background: #e5d9cf;
+            border-color: #ab9483;
+            box-shadow: 0 4px 10px rgba(100, 75, 60, 0.05);
+        }
+
+        .nav-btn:active {
+            transform: scale(0.97);
+        }
+
+        .chapter-indicator {
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: #6a5b50;
+            background: rgba(200, 185, 172, 0.15);
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+        }
+
+        /* responsive */
+        @media (max-width: 700px) {
+            .codex-book { padding: 1.5rem; }
+            .page-container { padding: 1.8rem; }
+            .title-group h1 { font-size: 1.8rem; }
+            .dedication { text-align: left; border-left: none; padding-left: 0; margin-top: 0.8rem; }
+            .book-header { flex-direction: column; align-items: flex-start; }
+        }
+
+        /* subtle animation */
+        .fade-transition {
+            animation: fadePage 0.2s ease;
+        }
+
+        @keyframes fadePage {
+            0% { opacity: 0.5; transform: translateY(3px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .cross-ref {
+            font-size: 0.9rem;
+            background: #f0e8e0;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 50px;
+            margin-top: 0.6rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="codex-book" id="codexBook">
+        <!-- header -->
+        <div class="book-header">
+            <div class="title-group">
+                <h1>⏤ The Codex of Flow</h1>
+                <div class="sub">Book of Perpetual Becoming</div>
+            </div>
+            <div class="dedication">
+                <i class="fas fa-feather-alt" style="opacity:0.5; margin-right:6px;"></i>
+                To every heart that pauses in wonder, to every mind seeking the rhythm beneath the noise.
+            </div>
+        </div>
+
+        <!-- table of contents / index (interactive) -->
+        <div class="index-toc">
+            <span class="toc-label"><i class="fas fa-bars"></i> INDEX OF FLOW</span>
+            <div class="toc-chapters" id="tocContainer">
+                <!-- dynamically from JS -->
+            </div>
+        </div>
+
+        <!-- main page -->
+        <div class="page-container" id="pageContainer">
+            <div id="pageContent" class="page-content-inner fade-transition">
+                <!-- rendered by JS -->
+            </div>
+            <!-- navigation -->
+            <div class="page-nav">
+                <button class="nav-btn" id="prevBtn"><i class="fas fa-arrow-left"></i> Previous</button>
+                <span class="chapter-indicator" id="chapterIndicator">I · The Unfolding Stream</span>
+                <button class="nav-btn" id="nextBtn">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ----- DATA from "The Codex of Flow" (PDF content) -----
+            const chapters = [
+                {
+                    id: 0,
+                    title: "The Unfolding Stream",
+                    core: "Reality as continuous motion; nothing stays the same.",
+                    question: "What is always moving?",
+                    content: `
+                        <p class="teaching-text"><strong>1.</strong> Do not search for solid ground; look instead to the flowing riverbed.</p>
+                        <p class="teaching-text"><strong>2.</strong> For nothing in this moment lasts exactly as it was before, nor will it remain so.</p>
+                        <p class="teaching-text"><strong>3.</strong> The morning light that touched your window yesterday has moved on, and so must thought.</p>
+                        <p class="teaching-text"><strong>4.</strong> Joy is a bright bloom, beautiful, yes—but its peak always curves downward toward rest.</p>
+                        <p class="teaching-text"><strong>5.</strong> Grief is deep water; remember that even the deepest pool will eventually catch the sun's reflection.</p>
+                        <p class="teaching-text"><strong>6.</strong> The stone seems solid, yet it wears down to sand with time and gentle rain.</p>
+                        <p class="teaching-text"><strong>7.</strong> Do not cling fiercely to what you love today, lest tomorrow's tide pull it away.</p>
+                        <p class="teaching-text"><strong>8.</strong> Look at your hand: watch how the blood flows; see the skin shift beneath the sun.</p>
+                        <p class="teaching-text"><strong>9.</strong> This movement—this becoming—is the only constant thing we have ever known.</p>
+                        <p class="teaching-text"><strong>10.</strong> The Stream does not ask permission to change its course, and we must learn to flow with it.</p>
+                        <div class="commentary-box"><i class="fas fa-quote-left"></i> Little one, the mistake is thinking that happiness is a permanent place you can arrive at. It is simply an intense color on the current—beautiful, but always moving.</div>
+                        <div class="practical-apply"><i class="fas fa-hand-peace" style="margin-right:8px;"></i> <strong>Practical Application:</strong> Throughout your day, pause three times and simply notice five things changing around you (a leaf, breath rising, light shifting). This builds 'Stream-Sight.'</div>
+                    `
+                },
+                {
+                    id: 1,
+                    title: "Illusion of the Fixed Self",
+                    core: "Deconstructing the separate 'Me'; realizing patterns.",
+                    question: "Who am I, truly?",
+                    content: `
+                        <p class="teaching-text"><strong>Core Teaching:</strong> The "I" is a narrative, not a noun. We are awareness observing experience, not the experience itself.</p>
+                        <p class="teaching-text">The word "I" feels so strong, doesn't it? It sounds like bedrock, absolute and certain. But what <em>is</em> this "I"? Is it the body that aches when we are tired? Is it the memories we cherish? When those fade, does the 'I' vanish entirely? No.</p>
+                        <p class="teaching-text">The self is more like an orchestra: The violinist plays their notes (thought), the cellist provides the harmony (feeling), and the conductor guides the timing (habit). There is no single "Conductor." Only the shared space <em>between</em> the notes.</p>
+                        <p class="teaching-text">To see this illusion—that separation exists—is the first great freedom granted to the heart. You are not your thoughts; you are the spacious, quiet awareness that holds all of them.</p>
+                        <div class="commentary-box"><i class="fas fa-quote-left"></i> When a thought arrives: "I am failing." Do not argue with it, and do not accept it as ultimate truth. Simply whisper: "A thought of failure is passing through my awareness." This small shift creates distance.</div>
+                        <div class="cross-ref"><i class="fas fa-link"></i> See Chapter V for how this awareness allows one to practice Compassion without draining the self's vital energy.</div>
+                    `
+                },
+                {
+                    id: 2,
+                    title: "The Law of Resonance",
+                    core: "Every vibration sends ripples outward; every action returns a pattern.",
+                    question: "How do my actions echo?",
+                    content: `
+                        <p class="teaching-text"><strong>Core Teaching:</strong> Every vibration sends ripples outward; every action, no matter how small or secret, returns a pattern to the self.</p>
+                        <p class="teaching-text">Imagine one single drop hitting still water. That impact creates rings that spread until they vanish at the edge. Every word spoken, every choice made—even in secrecy—sends out such patterned rings.</p>
+                        <p class="teaching-text">These are not debts owed by an external Judge, but natural consequences of force applied to substance.</p>
+                        <p class="teaching-text">If you wish for peace (the desired effect), you must first <em>embody</em> stillness in your own center. If you desire kindness returned, plant the seed outward without expecting a harvest back.</p>
+                        <p class="teaching-text">The resonance is automatic; it is physics for the soul. The pattern is mathematical and deeply reliable.</p>
+                        <p class="teaching-text">To act ethically means treating every person as if your truest self were observed by a perfectly honest mirror.</p>
+                        <div class="commentary-box"><i class="fas fa-quote-left"></i> We are all tuned instruments in one great orchestra. If one string snaps due to tension or neglect, it affects the pitch of every other string nearby.</div>
+                        <div class="cross-ref"><i class="fas fa-link"></i> The weight of this law makes Release (Chapter IV) a necessity; we must let go of needing outcomes because the pattern will correct itself regardless of our struggle.</div>
+                    `
+                },
+                {
+                    id: 3,
+                    title: "The Art of Release",
+                    core: "True strength lies in yielding to the inevitable rhythm.",
+                    question: "What does it mean to let go?",
+                    content: `
+                        <p class="teaching-text"><strong>Core Teaching:</strong> True strength lies in yielding to the inevitable rhythm—the ultimate act of profound trust.</p>
+                        <p class="teaching-text">We spend our days building elaborate safety nets, detailed schedules, and rigid plans. This desperate need for total control is where all internal suffering lodges itself like dust in the lungs.</p>
+                        <p class="teaching-text">To let go is not to fail; it is to honor the tide—the force that never argues with the rocks, nor curses the shore. It simply <em>is</em>.</p>
+                        <p class="teaching-text">We must learn to be like water: yielding everywhere, yet possessing immense power to wear down what seems unyielding over time.</p>
+                        <p class="teaching-text">True strength is found when your hands are empty of expectation, allowing you to simply exist in the breath between moments.</p>
+                        <div class="commentary-box"><i class="fas fa-quote-left"></i> This is the greatest gift we give ourselves. We promise to try our best in the moment, but we vow nothing about tomorrow's weather.</div>
+                        <div class="cross-ref"><i class="fas fa-link"></i> This surrender allows us to participate fully in the Stream of Chapter I, accepting that even our most careful plans are destined for change.</div>
+                    `
+                },
+                {
+                    id: 4,
+                    title: "Attunement (The Practical Way)",
+                    core: "Attunement is the constant choice to listen—open to what the moment reveals.",
+                    question: "How do I remain open?",
+                    content: `
+                        <p class="teaching-text"><strong>Core Teaching:</strong> Attunement is the constant choice to <em>listen</em>—to remain open to what the moment reveals, without judgment or agenda.</p>
+                        <p class="teaching-text">To be attuned is simply choosing to listen with all parts of your being open. It means seeing every experience as a lesson in flow, not an obstacle needing forceful removal.</p>
+                        <p class="teaching-text">When anger flares—do not judge the fire; simply notice its heat rising where it gathers (Observation). When sadness washes over you—acknowledge that it is just a cloud passing through awareness, nothing more substantial than air. When joy comes—receive it fully, knowing its departure is guaranteed by the Stream itself (Impermanence).</p>
+                        <p class="teaching-text">The goal is to become a receptive mirror: reflecting truth back without distortion or judgment.</p>
+                        <div class="commentary-box"><i class="fas fa-quote-left"></i> To be attuned is to accept ambiguity. When you feel confused, do not search for the single correct answer; instead, notice the beautiful complexity of having no simple answer.</div>
+                        <div style="margin-top:1.2rem; font-style:italic; color:#4d4038; border-top:1px solid #d8cdc2; padding-top:1rem;">Final Reflection: The journey never concludes because the self itself is defined by movement. We are forever tuning the instrument back towards its natural, quiet resonance.</div>
+                    `
+                }
+            ];
+
+            // ----- state -----
+            let currentIndex = 0;
+            const total = chapters.length;
+
+            // DOM refs
+            const pageContent = document.getElementById('pageContent');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const chapterIndicator = document.getElementById('chapterIndicator');
+            const tocContainer = document.getElementById('tocContainer');
+
+            // render chapter by index
+            function renderChapter(index) {
+                const ch = chapters[index];
+                if (!ch) return;
+                // build html
+                const html = `
+                    <div class="chapter-head">${ch.title}</div>
+                    <div class="core-tag"><i class="fas fa-circle" style="font-size:0.4rem; vertical-align:middle; margin-right:6px;"></i> ${ch.core}</div>
+                    <div style="font-size:0.85rem; font-weight:300; color:#5d4e42; margin-bottom: 1.2rem;"><i class="fas fa-question-circle"></i> ${ch.question}</div>
+                    ${ch.content}
+                `;
+                pageContent.innerHTML = html;
+                // update indicator
+                const roman = ['I','II','III','IV','V'];
+                chapterIndicator.textContent = `${roman[index] || index+1} · ${ch.title}`;
+                // re-trigger fade
+                pageContent.classList.remove('fade-transition');
+                void pageContent.offsetWidth;
+                pageContent.classList.add('fade-transition');
+
+                // update buttons
+                prevBtn.disabled = (index === 0);
+                nextBtn.disabled = (index === total-1);
+                prevBtn.style.opacity = (index === 0) ? '0.4' : '1';
+                nextBtn.style.opacity = (index === total-1) ? '0.4' : '1';
+            }
+
+            // build TOC
+            function buildTOC() {
+                tocContainer.innerHTML = '';
+                chapters.forEach((ch, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'toc-chapter';
+                    const roman = ['I','II','III','IV','V'];
+                    btn.innerHTML = `<i class="fas fa-book-open"></i> ${roman[idx] || idx+1}. ${ch.title}`;
+                    btn.setAttribute('data-index', idx);
+                    btn.addEventListener('click', function(e) {
+                        const index = parseInt(this.getAttribute('data-index'), 10);
+                        if (index !== currentIndex) {
+                            currentIndex = index;
+                            renderChapter(currentIndex);
+                        }
+                    });
+                    tocContainer.appendChild(btn);
+                });
+            }
+
+            // event listeners for nav
+            function initNav() {
+                prevBtn.addEventListener('click', function() {
+                    if (currentIndex > 0) {
+                        currentIndex--;
+                        renderChapter(currentIndex);
+                    }
+                });
+                nextBtn.addEventListener('click', function() {
+                    if (currentIndex < total-1) {
+                        currentIndex++;
+                        renderChapter(currentIndex);
+                    }
+                });
+            }
+
+            // keyboard support
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                    currentIndex--;
+                    renderChapter(currentIndex);
+                    e.preventDefault();
+                } else if (e.key === 'ArrowRight' && currentIndex < total-1) {
+                    currentIndex++;
+                    renderChapter(currentIndex);
+                    e.preventDefault();
+                }
+            });
+
+            // ----- INIT -----
+            buildTOC();
+            renderChapter(0);
+            initNav();
+        })();
+    </script>
+</body>
+</html>
